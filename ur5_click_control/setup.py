@@ -25,6 +25,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'click_node = ur5_click_control.click_node:main',
         ],
     },
 )
