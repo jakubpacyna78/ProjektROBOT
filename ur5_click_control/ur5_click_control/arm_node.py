@@ -21,6 +21,9 @@ class ArmNode(Node):
         self.declare_parameter('max_offset', 0.8)    # rad od pozycji startowej
         self.declare_parameter('min_interval', 0.5)  # s miedzy trajektoriami
         self.declare_parameter('test_on_start', False)
+        self.declare_parameter(
+            'topic',
+            '/scaled_joint_trajectory_controller/joint_trajectory')
 
         self.joint = self.get_parameter('joint').value
         self.step = self.get_parameter('step').value
@@ -34,8 +37,7 @@ class ArmNode(Node):
         self.last_sent = self.get_clock().now()
 
         self.pub = self.create_publisher(
-            JointTrajectory,
-            '/scaled_joint_trajectory_controller/joint_trajectory', 10)
+            JointTrajectory, self.get_parameter('topic').value, 10)
         self.create_subscription(JointState, '/joint_states',
                                  self.on_joint_state, 10)
         self.create_subscription(String, '/control_command',
